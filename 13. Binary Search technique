@@ -1,0 +1,33 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n, arr[100], key;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter elements: ";
+    for (int i = 0; i < n; i++) cin >> arr[i];
+
+    sort(arr, arr + n);
+    cout << "Sorted array: ";
+    for (int i = 0; i < n; i++) cout << arr[i] << " ";
+    cout << endl;
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    int l = 0, h = n - 1, m, f = -1;
+    while (l <= h) {
+        m = (l + h) / 2;
+        if (arr[m] == key) { f = m; break; }
+        if (arr[m] < key) l = m + 1;
+        else h = m - 1;
+    }
+
+    if (f != -1) cout << "Element found at position " << f << endl;
+    else cout << "Element not found" << endl;
+
+    return 0;
+}
