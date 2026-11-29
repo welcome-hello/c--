@@ -1,0 +1,44 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int h[100], n=0;
+
+void insert(int v) {
+    int i=n++; h[i]=v;
+    while(i && h[(i-1)/2]>h[i]) {
+        swap(h[i],h[(i-1)/2]); i=(i-1)/2;
+    }
+}
+
+void del() {
+    if(!n) { cout<<"Heap is empty\n"; return; }
+    cout<<"Deleted: "<<h[0]<<endl;
+    h[0]=h[--n];
+    for(int i=0,l,r,s; i<n; i=s) {
+        l=2*i+1; r=l+1; s=i;
+        if(l<n && h[l]<h[s]) s=l;
+        if(r<n && h[r]<h[s]) s=r;
+        if(s==i) break;
+        swap(h[i],h[s]);
+    }
+}
+
+void display() {
+    cout<<"Heap: ";
+    for(int i=0;i<n;i++) cout<<h[i]<<" ";
+    cout<<endl;
+}
+
+int main() {
+    int c,v;
+    while(true) {
+        cout<<"\n1.Insert 2.Delete Min 3.Display 4.Exit\nEnter choice: ";
+        cin>>c;
+        if(c==1) { cout<<"Enter value: "; cin>>v; insert(v); }
+        else if(c==2) del();
+        else if(c==3) display();
+        else if(c==4) break;
+        else cout<<"Invalid choice\n";
+    }
+}
