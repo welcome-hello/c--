@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+int g[20][20], vis[20], n;
+
+void dfs(int v) {
+    cout << v << " ";
+    vis[v] = 1;
+    for (int i = 0; i < n; i++)
+        if (g[v][i] && !vis[i]) dfs(i);
+}
+
+void bfs(int s) {
+    int q[20], f = 0, r = 0, v, a[20] = {};
+    q[r++] = s; a[s] = 1;
+    while (f < r) {
+        v = q[f++];
+        cout << v << " ";
+        for (int i = 0; i < n; i++)
+            if (g[v][i] && !a[i])
+                q[r++] = i, a[i] = 1;
+    }
+}
+
+int main() {
+    int e, u, v;
+    cout << "Enter number of vertices: "; cin >> n;
+    cout << "Enter number of edges: "; cin >> e;
+    cout << "Enter edges (u v):\n";
+    while (e--) {
+        cin >> u >> v;
+        g[u][v] = g[v][u] = 1;
+    }
+    cout << "DFS from vertex 0: "; dfs(0);
+    cout << "\nBFS from vertex 0: "; bfs(0);
+}
