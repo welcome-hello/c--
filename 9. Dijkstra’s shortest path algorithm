@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+#define MAX 20
+#define INF 9999
+
+int main() {
+    int n, g[MAX][MAX], d[MAX], v[MAX]={0}, s;
+    cin >> n;
+
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+            cin >> g[i][j];
+
+    cin >> s;
+    for(int i=0;i<n;i++) d[i]=INF;
+    d[s]=0;
+
+    for(int k=0;k<n;k++) {
+        int u=-1;
+        for(int i=0;i<n;i++)
+            if(!v[i] && (u==-1 || d[i]<d[u])) u=i;
+
+        if(u==-1 || d[u]==INF) break;
+        v[u]=1;
+
+        for(int j=0;j<n;j++)
+            if(g[u][j] && !v[j] && d[u]+g[u][j]<d[j])
+                d[j]=d[u]+g[u][j];
+    }
+
+    cout << "\nVertex\tDistance from source\n";
+    for(int i=0;i<n;i++)
+        cout << i << "\t" << d[i] << endl;
+
+    return 0;
+}
