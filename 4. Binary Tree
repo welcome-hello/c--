@@ -1,0 +1,54 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node *left, *right;
+};
+
+Node* insert(Node* r, int v) {
+    if (!r) {
+        Node* n = new Node{v, nullptr, nullptr};
+        return n;
+    }
+    if (v < r->data) r->left = insert(r->left, v);
+    else r->right = insert(r->right, v);
+    return r;
+}
+
+void inorder(Node* r) {
+    if (!r) return;
+    inorder(r->left);
+    cout << r->data << " ";
+    inorder(r->right);
+}
+
+void preorder(Node* r) {
+    if (!r) return;
+    cout << r->data << " ";
+    preorder(r->left);
+    preorder(r->right);
+}
+
+void postorder(Node* r) {
+    if (!r) return;
+    postorder(r->left);
+    postorder(r->right);
+    cout << r->data << " ";
+}
+
+int main() {
+    Node* root = nullptr;
+    int n, v;
+    cout << "Enter number of nodes: ";
+    cin >> n;
+    cout << "Enter values: ";
+    while (n--) {
+        cin >> v;
+        root = insert(root, v);
+    }
+    cout << "Inorder: "; inorder(root);
+    cout << "\nPreorder: "; preorder(root);
+    cout << "\nPostorder: "; postorder(root);
+    return 0;
+}
