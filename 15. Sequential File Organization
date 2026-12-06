@@ -1,0 +1,67 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+void createFile() {
+    ofstream f("students.txt");
+    f.close();
+    cout << "File created." << endl;
+}
+
+void insertRecord() {
+    ofstream f("students.txt", ios::app);
+    int id;
+    string name;
+    cout << "Enter ID and Name: ";
+    cin >> id >> name;
+    f << id << " " << name << endl;
+    f.close();
+    cout << "Record inserted." << endl;
+}
+
+void displayRecords() {
+    ifstream f("students.txt");
+    int id;
+    string name;
+    cout << "Records in file:" << endl;
+    while (f >> id >> name)
+        cout << "ID: " << id << "  Name: " << name << endl;
+    f.close();
+}
+
+void searchRecord() {
+    ifstream f("students.txt");
+    int id, s;
+    string name;
+    bool found = false;
+    cout << "Enter ID to search: ";
+    cin >> s;
+
+    while (f >> id >> name)
+        if (id == s) {
+            cout << "Record found -> ID: " << id
+                 << "  Name: " << name << endl;
+            found = true;
+            break;
+        }
+
+    if (!found) cout << "Record not found." << endl;
+    f.close();
+}
+
+int main() {
+    int ch;
+    while (true) {
+        cout << "\n1.Create File 2.Insert Record 3.Search Record 4.Display Records 5.Exit\nEnter choice: ";
+        cin >> ch;
+
+        switch (ch) {
+            case 1: createFile(); break;
+            case 2: insertRecord(); break;
+            case 3: searchRecord(); break;
+            case 4: displayRecords(); break;
+            case 5: return 0;
+            default: cout << "Invalid choice" << endl;
+        }
+    }
+}
